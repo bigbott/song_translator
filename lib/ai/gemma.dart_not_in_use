@@ -1,0 +1,36 @@
+import 'package:google_generative_ai/google_generative_ai.dart';
+import 'package:song_translator/secret_constants.dart';
+
+final class Gemma {
+  Gemma._();
+  static final _instance = Gemma._();
+  factory Gemma() => _instance;
+
+  GenerativeModel createModel({
+    required String modelName,
+    double? temperature,
+    int? topK,
+    double? topP,
+    int? maxOutputTokens,
+    String? responseMimeType,
+  }) {
+    final model = GenerativeModel(
+      model: modelName,
+      apiKey: SecretConstants.geminiApiKey,
+      generationConfig: GenerationConfig(
+        temperature: temperature ?? 0.7,
+        topK: topK ?? 40,
+        topP: topP ?? 0.95,
+        maxOutputTokens: maxOutputTokens ?? 1024,
+        responseMimeType: responseMimeType ?? 'text/plain',
+      ),
+      safetySettings: [
+        SafetySetting(HarmCategory.harassment, HarmBlockThreshold.none),
+        SafetySetting(HarmCategory.hateSpeech, HarmBlockThreshold.none),
+        SafetySetting(HarmCategory.dangerousContent, HarmBlockThreshold.none),
+        SafetySetting(HarmCategory.sexuallyExplicit, HarmBlockThreshold.none),
+      ],
+    );
+    return model;
+  }
+}

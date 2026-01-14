@@ -1,0 +1,5 @@
+
+Make app that do the following: 
+
+1. Read the text from $workingDir/$textFileName
+2. request AI API to 

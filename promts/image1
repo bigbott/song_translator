@@ -1,0 +1,5 @@
+
+
+Implement method draw
+It should use the drawString method from the image package
+and draw two strings from the arguments latter under first
